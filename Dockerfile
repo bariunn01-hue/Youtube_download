@@ -14,7 +14,8 @@ WORKDIR /app
 
 # Build the bgutil PO Token provider server (match version to requirements.txt)
 ARG BGUTIL_VERSION=2.0.2
-RUN git clone --single-branch --branch ${BGUTIL_VERSION} https://github.com /opt/bgutil \
+RUN git clone --single-branch --branch ${BGUTIL_VERSION} \
+      https://github.com/Brainicism/bgutil-ytdlp-pot-provider.git /opt/bgutil \
     && cd /opt/bgutil/server \
     && npm ci \
     && npx tsc
