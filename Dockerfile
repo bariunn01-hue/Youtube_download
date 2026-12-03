@@ -1,10 +1,13 @@
+FROM node:22-slim AS node_base
 FROM python:3.11-slim
 
-# Install Node.js 22, ffmpeg, and git
+# Copy Node.js 22 and npm directly from the official Node image
+COPY --from=node_base /usr/local/bin /usr/local/bin
+COPY --from=node_base /usr/local/lib/node_modules /usr/local/lib/node_modules
+
+# Install git and ffmpeg
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    curl git ffmpeg ca-certificates \
-    && curl -fsSL https://nodesource.com | bash - \
-    && apt-get install -y --no-install-recommends nodejs \
+    git ffmpeg ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
